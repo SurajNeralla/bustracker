@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bus GPS Uploader</title>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+</head>
+<body>
+  <h2>Bus Tracking Uploader</h2>
+  <button onclick="startTracking()">Start Tracking</button>
+  <script>
+    // Paste your firebaseConfig here!
+    var firebaseConfig = {
+       apiKey: "AIzaSyDBWqae2v-k_TmI6uf-WUA17_wxzQPwhFM",
+  authDomain: "tracker-55d89.firebaseapp.com",
+  projectId: "tracker-55d89",
+  storageBucket: "tracker-55d89.firebasestorage.app",
+  messagingSenderId: "662247189575",
+  appId: "1:662247189575:web:450cdbe95de83ef7445562",
+  measurementId: "G-DX7QC70DPT"
+    };
+    firebase.initializeApp(firebaseConfig);
+
+    function startTracking() {
+      if (navigator.geolocation) {
+        setInterval(() => {
+          navigator.geolocation.getCurrentPosition(function(pos) {
+            // Example: "bus1", "bus2" -- replace with real bus ID as needed
+            firebase.database().ref('buses/bus1').set({
+              lat: pos.coords.latitude,
+              lng: pos.coords.longitude,
+              timestamp: Date.now()
+            });
+          });
+        }, 5000); // every 5 seconds
+      } else {
+        alert("Geolocation not supported.");
+      }
+    }
+  </script>
+</body>
+</html>
